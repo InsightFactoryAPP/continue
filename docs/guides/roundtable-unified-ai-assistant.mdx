@@ -1,0 +1,273 @@
+---
+title: Multi-AI Assistant Orchestration with Roundtable and Continue
+description: Unify multiple AI coding assistants through a zero-configuration MCP server for enhanced development workflows
+sidebar_position: 100
+---
+
+import { Card, Cards, Steps, Tabs, TabItem, FileTree, Info, Warning } from "@site/src/components/ui";
+
+# Multi-AI Assistant Orchestration with Roundtable and Continue
+
+> Unify multiple AI coding assistants through a zero-configuration MCP server for enhanced development workflows
+
+<Card>
+🎯 **What You'll Build**
+- Unified interface to multiple AI assistants (Claude, Cursor, etc.) through Continue
+- Zero-configuration MCP server that automatically detects available AI tools
+- Seamless switching between different AI providers without changing workflows
+- Enhanced development productivity through intelligent AI assistant orchestration
+</Card>
+
+## Prerequisites
+
+Before starting, ensure you have:
+- Continue installed and configured
+- Python 3.8+ for the Roundtable MCP server
+- At least one AI coding assistant CLI tool (claude-dev, cursor-agent, etc.)
+- GitHub account for authentication (optional but recommended)
+
+<Info>
+Roundtable automatically detects which AI assistants you have installed, so you don't need to configure each one individually. The more AI tools you have available, the more powerful your unified workflow becomes.
+</Info>
+
+## Getting Started
+
+<Tabs>
+<TabItem value="quick" label="Quick Start (Recommended)">
+
+**Step 1: Install Roundtable MCP Server**
+```bash
+pip install roundtable-ai
+```
+
+**Step 2: Configure Continue with Roundtable**
+```bash
+cn config add-mcp roundtable
+```
+
+**Step 3: Start the MCP Server**
+```bash
+roundtable-ai --start
+```
+
+**Step 4: Test the integration**
+```bash
+cn
+# In TUI mode, type: "Which AI assistants are available through Roundtable?"
+```
+
+</TabItem>
+<TabItem value="manual" label="Manual Setup">
+
+**Step 1: Install and configure manually**
+```bash
+# Install Roundtable
+pip install roundtable-ai
+
+# Check available AI tools
+roundtable-ai --check
+
+# Generate Continue configuration
+roundtable-ai --generate-continue-config
+```
+
+**Step 2: Add to Continue configuration**
+Edit your Continue config file to include:
+```json
+{
+  "mcpServers": {
+    "roundtable": {
+      "command": "roundtable-ai",
+      "args": ["--mcp-mode"],
+      "env": {}
+    }
+  }
+}
+```
+
+**Step 3: Restart Continue**
+```bash
+cn restart
+```
+
+</TabItem>
+</Tabs>
+
+## Workflow Examples
+
+<Steps>
+
+<div>
+### AI Assistant Discovery
+
+Discover which AI assistants are available through Roundtable and their capabilities.
+
+**TUI Mode:**
+```bash
+cn
+# Type: "Show me all available AI assistants and their specialties"
+```
+
+**Headless Mode:**
+```bash
+cn -p "List all AI assistants available through Roundtable with their capabilities"
+```
+</div>
+
+<div>
+### Smart Assistant Selection
+
+Let Roundtable intelligently route your requests to the most appropriate AI assistant based on the task type.
+
+**TUI Mode:**
+```bash
+cn
+# Type: "Help me refactor this React component for better performance"
+# Roundtable will route to the best available AI for React optimization
+```
+
+**Headless Mode:**
+```bash
+cn -p "Using the best available AI assistant, optimize this Python function for memory usage: [paste code]"
+```
+</div>
+
+<div>
+### Multi-Assistant Workflows
+
+Use multiple AI assistants in sequence for complex tasks.
+
+**TUI Mode:**
+```bash
+cn
+# Type: "First get code review from one AI, then get security analysis from another"
+```
+
+**Headless Mode:**
+```bash
+cn -p "Execute multi-step analysis: 1) Code review 2) Security check 3) Performance optimization recommendations"
+```
+</div>
+
+<div>
+### Context-Aware Assistant Switching
+
+Switch between AI assistants while maintaining conversation context.
+
+**TUI Mode:**
+```bash
+cn
+# Type: "Switch to a different AI assistant but keep the current conversation context"
+```
+
+**Headless Mode:**
+```bash
+cn -p "Continue this conversation with the Claude assistant instead of the current one"
+```
+</div>
+
+</Steps>
+
+## Advanced Configuration
+
+### Custom AI Assistant Priorities
+
+Configure which AI assistants Roundtable should prefer for different types of tasks:
+
+```yaml
+# ~/.roundtable/config.yaml
+assistant_preferences:
+  code_review: ["claude-dev", "cursor-agent"]
+  documentation: ["claude-dev"]
+  debugging: ["cursor-agent", "claude-dev"]
+  refactoring: ["claude-dev"]
+```
+
+### Session Management
+
+Configure how Roundtable manages conversation state across different AI assistants:
+
+```yaml
+# ~/.roundtable/config.yaml
+session_config:
+  maintain_context: true
+  context_window: 10000
+  auto_save_sessions: true
+  session_timeout: 3600
+```
+
+### Environment-Specific Settings
+
+Set up different configurations for different development environments:
+
+```yaml
+# ~/.roundtable/environments.yaml
+development:
+  preferred_assistants: ["claude-dev"]
+  debug_mode: true
+
+production:
+  preferred_assistants: ["claude-dev", "cursor-agent"]
+  logging_level: "info"
+```
+
+## CI/CD Integration
+
+Integrate Roundtable with your automation workflows for consistent AI assistant usage across your team:
+
+```yaml
+# .github/workflows/ai-code-review.yml
+name: AI Code Review with Roundtable
+
+on: [pull_request]
+
+jobs:
+  ai-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Roundtable
+        run: |
+          pip install roundtable-ai
+          roundtable-ai --check
+
+      - name: Run AI Code Review
+        run: |
+          cn -p "Review this PR for code quality, security, and best practices"
+
+      - name: Post Review Comments
+        uses: actions/github-script@v6
+        with:
+          script: |
+            // Post AI review results as PR comments
+```
+
+## Next Steps
+
+- **Explore Multi-Modal Capabilities**: Use Roundtable with AI assistants that support different input types (text, images, code)
+- **Team Configuration**: Set up shared Roundtable configurations for consistent team workflows
+- **Custom Tool Integration**: Add your own custom AI tools to the Roundtable orchestration layer
+- **Performance Monitoring**: Use Roundtable's analytics to optimize your AI assistant usage patterns
+
+## Resources
+
+- [Roundtable Documentation](https://askbudi.ai/roundtable)
+- [MCP Protocol Specification](https://spec.modelcontextprotocol.io/)
+- [Continue MCP Integration Guide](https://continue.dev/docs/reference/mcp)
+- [Community Examples](https://github.com/askbudi/roundtable/tree/main/examples)
+
+---
+
+<Card>
+🎉 **What You've Built**
+
+You now have a unified AI assistant orchestration system that:
+- Automatically detects and manages multiple AI coding assistants
+- Provides intelligent routing based on task requirements
+- Maintains conversation context across different AI providers
+- Integrates seamlessly with Continue for enhanced development workflows
+- Supports team-wide configuration and CI/CD automation
+
+Your development workflow is now enhanced with the power of multiple AI assistants, all accessible through a single, consistent interface.
+</Card>
